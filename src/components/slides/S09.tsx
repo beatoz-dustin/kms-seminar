@@ -19,7 +19,7 @@ export default function S09() {
             <div className="rounded-lg border border-gray-700 overflow-hidden bg-white p-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="https://docs.aws.amazon.com/images/kms/latest/cryptographic-details/images/KMS-Architecture.png"
+                src="/images/kms-architecture.png"
                 alt="AWS KMS Architecture - KMS hosts와 HSM 계층 구조"
                 className="w-full h-auto"
               />
@@ -34,7 +34,7 @@ export default function S09() {
             <div className="rounded-lg border border-gray-700 overflow-hidden bg-white p-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="https://docs.aws.amazon.com/images/kms/latest/cryptographic-details/images/CMK-Hierarchy.png"
+                src="/images/cmk-hierarchy.png"
                 alt="AWS KMS Key Hierarchy - HSM 내부 키 계층"
                 className="w-full h-auto"
               />

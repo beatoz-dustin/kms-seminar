@@ -29,7 +29,7 @@ export default function S27() {
             [
               "RPC 방식",
               "eth_sendRawTransaction(hex)",
-              "broadcast_tx_sync(base64)",
+              "broadcast_tx_commit(base64)",
             ],
             ["RPC 프로토콜", "Ethereum JSON-RPC", "Tendermint RPC"],
           ]}
@@ -59,7 +59,7 @@ export default function S27() {
 2. KMS.sign(messageHash) → DER → r, s
 3. recid = v - 27  (0 또는 1)
 4. trxProto.sig = r + s + recid (65B)
-5. base64 인코딩 → broadcast_tx_sync`}
+5. base64 인코딩 → broadcast_tx_commit`}
           />
         </div>
 

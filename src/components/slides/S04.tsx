@@ -13,7 +13,7 @@ export default function S04() {
           <div className="font-bold text-base mb-1">개인키 (d)</div>
           <div>32바이트 랜덤 정수. 절대 공개 불가.</div>
           <div className="font-mono text-xs mt-1 text-red-400/80">
-            범위: 1 ~ FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364140
+            범위: 1 ~ fffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364140
           </div>
         </Box>
         <Box color="green" className="text-sm">

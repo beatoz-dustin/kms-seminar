@@ -31,6 +31,9 @@ import S30 from "./S30";
 import S31 from "./S31";
 import S32 from "./S32";
 import S33 from "./S33";
+import S34 from "./S34";
+import S35 from "./S35";
+import S36 from "./S36";
 
 export const slides = [
   S01, S02, S03, S04, S05, S06, S07,
@@ -49,14 +52,16 @@ export const slides = [
   S21,  // DER 파싱 코드
   S22,  // 지갑 생성 플로우
   S23,  // 지갑 생성 코드
-  S24,  // 서명 플로우
-  S25,  // 서명 코드
-  S26,  // parseDER + recoverV
+  S24,  // ETH 서명 플로우
+  S26,  // 서명 전체 흐름 코드 (KMS→DER→s정규화→v복구→조립)
   S27,  // ETH vs BEATOZ
   S28,  // BEATOZ 서명 코드
   S32,  // 실제 전송 결과 (BEATOZ Scan 스크린샷)
   S29,  // 체인별 KMS 지원
   S30,  // MPC/TSS
+  S34,  // KMS 운영 이슈 (레이턴시, 쓰로틀링, 캐싱)
+  S35,  // KMS 보안 정책 (IAM, Key Rotation)
+  S36,  // KMS 장애 대응
   S10,  // AWS KMS 비용 (부록)
   S31,  // 정리/Q&A
 ];

@@ -31,7 +31,7 @@ export default function S02() {
         ))}
       </div>
       <div className="mt-8 pt-4 border-t border-gray-800 text-gray-500 text-sm text-center">
-        Total 31 slides
+        Total 34 slides
       </div>
     </SlideLayout>
   );
