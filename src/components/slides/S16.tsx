@@ -85,6 +85,17 @@ throw new Error('V recovery failed');`}
           />
           <div className="space-y-3">
             <div className="border border-gray-600 bg-gray-800/60 rounded-lg px-4 py-2.5 text-xs text-gray-300 leading-relaxed">
+              <span className="text-white font-bold">비유: v는 배열 인덱스</span>
+              <p className="mt-1 font-mono text-[11px] leading-relaxed">
+                후보 = [(r, y1), (r, y2)]<br />
+                <span className="text-amber-400">recid = 0</span> → 후보[0] → (r, y1) 짝수<br />
+                <span className="text-amber-400">recid = 1</span> → 후보[1] → (r, y2) 홀수
+              </p>
+              <p className="mt-1 text-gray-400">
+                y좌표 두 개 자체가 아니라, 둘 중 하나를 가리키는 인덱스가 v(recid).
+              </p>
+            </div>
+            <div className="border border-gray-600 bg-gray-800/60 rounded-lg px-4 py-2.5 text-xs text-gray-300 leading-relaxed">
               <span className="text-white font-bold">왜 27, 28인가?</span>
               <p className="mt-1">
                 원래 recid는 0 또는 1이다. Ethereum 초창기에 비트코인에서 물려받은 관례로 27을 더했다.

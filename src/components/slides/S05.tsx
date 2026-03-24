@@ -10,35 +10,36 @@ export default function S05() {
         {/* LEFT — Signing */}
         <div>
           <h3 className="text-cyan-400 font-bold text-sm mb-3 uppercase tracking-wider">
-            서명 (우리가 하는 것)
+            서명 (Custody가 하는 것)
           </h3>
           <div className="space-y-1">
             <Box color="gray" className="text-xs">
               <span className="text-cyan-400 font-mono mr-2">1</span>
-              TX 데이터 (nonce, to, value, gas...)
-            </Box>
-            <Arrow />
-            <Box color="gray" className="text-xs">
-              <span className="text-cyan-400 font-mono mr-2">2</span>
-              RLP 인코딩: [nonce, gasPrice, gasLimit, to, value, data, chainId, 0, 0]
-              <div className="text-gray-500 mt-1 ml-5 text-[11px]">
-                ← chainId, 0, 0은 EIP-155 임시값
-              </div>
-            </Box>
-            <Arrow />
-            <Box color="cyan" className="text-xs">
-              <span className="text-cyan-400 font-mono mr-2">3</span>
-              keccak256 → <span className="font-mono">messageHash</span> (32바이트)
+              호출자가 messageHash를 전달 (32바이트)
             </Box>
             <Arrow />
             <Box color="green" className="text-xs">
-              <span className="text-cyan-400 font-mono mr-2">4</span>
-              KMS: messageHash + 개인키 → ECDSA → <span className="font-mono">r, s, v</span>
+              <span className="text-cyan-400 font-mono mr-2">2</span>
+              KMS: messageHash + 개인키 → ECDSA → DER 서명
             </Box>
             <Arrow />
-            <Box color="gray" className="text-xs">
-              <span className="text-cyan-400 font-mono mr-2">5</span>
-              서명 포함 TX 전송
+            <Box color="green" className="text-xs">
+              <span className="text-cyan-400 font-mono mr-2">3</span>
+              DER 파싱 → s 정규화 → v 복구
+            </Box>
+            <Arrow />
+            <Box color="cyan" className="text-xs">
+              <span className="text-cyan-400 font-mono mr-2">4</span>
+              <span className="font-mono">0x&#123;r&#125;&#123;s&#125;&#123;v&#125;</span> 서명값만 반환 (65바이트)
+            </Box>
+          </div>
+          <h3 className="text-amber-400 font-bold text-sm mt-4 mb-2 uppercase tracking-wider text-[11px]">
+            TX 조립 + 전송 (호출자가 하는 것)
+          </h3>
+          <div className="space-y-1">
+            <Box color="amber" className="text-xs">
+              <span className="text-amber-400 font-mono mr-2">5</span>
+              서명을 TX에 삽입 → 체인에 broadcast
             </Box>
           </div>
         </div>

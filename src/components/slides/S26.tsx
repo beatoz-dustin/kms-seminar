@@ -53,6 +53,11 @@ throw new Error('V recovery failed');`}
           <span className="font-bold">한 눈에 보는 파이프라인:</span>{" "}
           <span className="font-mono">KMS Sign → DER 파싱(r,s) → s 정규화 → v brute-force → 0x&#123;r&#125;&#123;s&#125;&#123;v&#125; 65바이트 조립</span>
         </Box>
+        <Box color="red" className="text-xs leading-relaxed">
+          <span className="font-bold">지갑 생성 DER vs 서명 DER:</span>{" "}
+          지갑 생성 때 KMS는 공개키 DER(SPKI)을 주고 → KeyObject → JWK로 x, y를 추출했다.
+          서명 때는 서명값 DER(ECDSA)이라 r, s 정수만 들어 있어서 직접 파싱으로 끝. 같은 DER 포맷이지만 내용물이 다르다.
+        </Box>
       </div>
     </SlideLayout>
   );

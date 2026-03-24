@@ -52,6 +52,12 @@ const address = ethers.computeAddress(pubKey);
           <Box color="green" className="text-xs leading-relaxed">
             <span className="font-bold">5. computeAddress:</span> keccak256(x+y) → 마지막 20바이트 → 체크섬 주소
           </Box>
+          <Box color="red" className="text-xs leading-relaxed">
+            <span className="font-bold">왜 DER → KeyObject → JWK?</span>{" "}
+            KMS가 주는 DER(SPKI)은 공개키 구조체라서 x, y 좌표를 꺼내려면 파싱이 필요.
+            Node.js의 <span className="font-mono">createPublicKey</span> → <span className="font-mono">export(jwk)</span>가 가장 간단한 경로.
+            서명 때는 DER 안에 r, s 정수만 있어서 직접 파싱하면 됨 — 같은 DER이지만 내용물이 다르다.
+          </Box>
         </div>
       </div>
     </SlideLayout>

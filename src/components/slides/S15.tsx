@@ -43,40 +43,64 @@ export default function S15() {
         </div>
 
         {/* Signing operation 4 steps */}
-        <CodeBlock
-          title="서명 연산 4단계"
-          lang="text"
-          code={`① 랜덤 숫자 k 생성 (매번 다른 값 — KMS 내부에서 자동 생성)
-② k × G 계산 → 타원곡선 위의 점 (x, y) 하나가 나옴
-③ r = 그 점의 x좌표 (x좌표 하나. y는 2개지만 r은 1개)
-④ s = k⁻¹ × (messageHash + r × 개인키) mod N
-              ↑ 여기서 개인키가 수학적으로 섞임`}
-        />
+        <div className="grid grid-cols-2 gap-3">
+          <CodeBlock
+            title="준비물"
+            lang="text"
+            code={`messageHash  = 트랜잭션 해시 (32바이트)
+개인키 k     = 그냥 정수 (HSM 안에 있음)
+G            = secp256k1 기준점 (고정값)
+곡선위수 N   = 하드코딩된 큰 정수 (고정값)`}
+          />
+          <CodeBlock
+            title="서명 연산 4단계"
+            lang="text"
+            code={`① m = 랜덤 정수 (매 서명마다 새로 뽑음)
+② R = m × G  (G를 m번 점 덧셈 → 곡선 위의 점)
+③ r = R.x    (R의 x좌표. 이게 r의 전부)
+④ s = m⁻¹ × (messageHash + r × k)  mod N
+         ↑ 개인키 k가 여기서 섞임`}
+          />
+        </div>
 
-        {/* Component explanations - narrative style */}
-        <div className="grid grid-cols-3 gap-3">
-          <div className="border border-cyan-500/40 bg-cyan-950/30 rounded-lg px-3 py-2.5">
-            <div className="text-cyan-400 font-bold text-xs mb-1">r — 랜덤 포인트의 x좌표</div>
-            <p className="text-gray-300 text-xs leading-relaxed">
-              서명할 때마다 랜덤 숫자 k가 새로 생성된다. k가 다르면 곡선 위의 점도 달라지고,
-              따라서 r도 달라진다. 같은 데이터를 두 번 서명해도 r은 매번 다른 값이 나온다.
-              이게 ECDSA의 보안을 지켜주는 핵심이다.
+        {/* Why nonce m is needed */}
+        <div className="grid grid-cols-2 gap-3">
+          <div className="border border-red-500/40 bg-red-950/30 rounded-lg px-3 py-2.5">
+            <div className="text-red-400 font-bold text-xs mb-1">만약 임시값 m이 없다면?</div>
+            <p className="text-gray-300 text-xs leading-relaxed font-mono">
+              s = (messageHash + r × k)<br />
+              r, s, messageHash 다 공개값이니까:<br />
+              <span className="text-red-400">k = (s - messageHash) / r ← 개인키 노출!</span>
             </p>
           </div>
           <div className="border border-green-500/40 bg-green-950/30 rounded-lg px-3 py-2.5">
-            <div className="text-green-400 font-bold text-xs mb-1">s — 개인키가 섞인 서명 증거</div>
+            <div className="text-green-400 font-bold text-xs mb-1">m이 들어가면?</div>
+            <p className="text-gray-300 text-xs leading-relaxed font-mono">
+              s = m⁻¹ × (messageHash + r × k)<br />
+              m을 모르면 k를 역산하는 게 <span className="text-green-400">불가능</span>.<br />
+              <span className="text-gray-400">m은 서명할 때만 쓰고 버리는 일회용 값.</span>
+            </p>
+          </div>
+        </div>
+
+        {/* Component summary */}
+        <div className="grid grid-cols-3 gap-3">
+          <div className="border border-cyan-500/40 bg-cyan-950/30 rounded-lg px-3 py-2.5">
+            <div className="text-cyan-400 font-bold text-xs mb-1">r — 임시값 m으로만 생성</div>
             <p className="text-gray-300 text-xs leading-relaxed">
-              s를 계산하는 공식에 개인키가 들어간다. 그래서 개인키를 모르면 이 값을 만들 수 없다.
-              반대로 s가 유효하다면 &quot;개인키를 가진 사람이 서명했다&quot;는 증거가 된다.
-              하지만 s에서 개인키를 역산하는 건 수학적으로 불가능하다.
+              개인키 안 씀. 같은 TX를 두 번 서명해도 m이 매번 달라지니까 r도 매번 다름. 둘 다 유효한 서명.
+            </p>
+          </div>
+          <div className="border border-green-500/40 bg-green-950/30 rounded-lg px-3 py-2.5">
+            <div className="text-green-400 font-bold text-xs mb-1">s — messageHash + 개인키 + m 전부 섞임</div>
+            <p className="text-gray-300 text-xs leading-relaxed">
+              개인키 없이는 만들 수 없지만, s에서 개인키를 역산하는 건 수학적으로 불가능.
             </p>
           </div>
           <div className="border border-amber-500/40 bg-amber-950/30 rounded-lg px-3 py-2.5">
-            <div className="text-amber-400 font-bold text-xs mb-1">v — 공개키 복구용 힌트</div>
+            <div className="text-amber-400 font-bold text-xs mb-1">v — y좌표 선택 인덱스</div>
             <p className="text-gray-300 text-xs leading-relaxed">
-              r(x좌표)에 대응하는 y좌표가 곡선 위에 2개 존재한다. v는 그 중 어느 쪽인지 알려주는 값이다.
-              KMS는 v를 반환하지 않기 때문에 우리 코드에서 2개를 다 시도해보고 찾는다.
-              다음 슬라이드에서 상세히 다룬다.
+              r(x좌표)에 대응하는 y가 2개. v는 둘 중 어느 쪽인지 가리키는 값. KMS는 v를 안 줘서 우리가 brute-force.
             </p>
           </div>
         </div>

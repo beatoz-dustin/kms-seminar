@@ -30,6 +30,7 @@ import S29 from "./S29";
 import S30 from "./S30";
 import S31 from "./S31";
 import S32 from "./S32";
+import S33 from "./S33";
 
 export const slides = [
   S01, S02, S03, S04, S05, S06, S07,
@@ -43,6 +44,7 @@ export const slides = [
   S17,  // N이란
   S18,  // s 정규화
   S19,  // high-s 버그
+  S33,  // DER 기초 — 비트, 부호, 00 패딩
   S20,  // DER 구조
   S21,  // DER 파싱 코드
   S22,  // 지갑 생성 플로우
