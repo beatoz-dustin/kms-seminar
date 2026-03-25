@@ -5,7 +5,7 @@ import { Box, Arrow } from "@/components/ui/DiagramBox";
 
 export default function S22() {
   return (
-    <SlideLayout title="지갑 생성 플로우">
+    <SlideLayout section="4. 지갑 생성" title="지갑 생성 플로우">
       <div className="space-y-1">
         <Box color="gray" className="text-xs font-mono">
           <span className="text-cyan-400 font-bold">Client:</span>{" "}
@@ -42,7 +42,7 @@ export default function S22() {
           <div className="ml-6 mt-1.5 space-y-1 text-gray-300">
             <div>
               <span className="text-green-400 mr-1">├─</span>
-              <span className="font-mono">CreateKeyCommand</span> → KMS에 secp256k1 키 생성
+              <span className="font-mono">CreateKeyCommand</span> → KMS에 secp256k1 키 생성 <span className="text-gray-500">(공개키는 반환하지 않음)</span>
             </div>
             <div>
               <span className="text-green-400 mr-1">├─</span>
@@ -69,7 +69,7 @@ export default function S22() {
           <span className="text-amber-400 font-mono mr-2">3</span>
           <span className="font-mono">Wallet.create()</span>
           <div className="text-gray-500 ml-6 mt-1">
-            도메인 애그리게잇 생성 (PENDING → 즉시 ACTIVE)
+            도메인 애그리게잇 생성 (즉시 ACTIVE 상태)
           </div>
         </Box>
         <Arrow />

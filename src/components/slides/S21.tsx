@@ -5,7 +5,7 @@ import CodeBlock from "@/components/ui/CodeBlock";
 
 export default function S21() {
   return (
-    <SlideLayout title="DER 파싱 — 코드와 바이트 매핑">
+    <SlideLayout section="5. KMS 서명 과정" title="DER 파싱 — 코드와 바이트 매핑">
       <div className="space-y-3">
         <div className="grid grid-cols-2 gap-3">
           {/* Left: code with byte annotations */}

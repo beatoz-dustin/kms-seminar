@@ -6,7 +6,7 @@ import { Box } from "@/components/ui/DiagramBox";
 
 export default function S12() {
   return (
-    <SlideLayout title="KMS API 요청 / 응답">
+    <SlideLayout section="2. KMS 아키텍처" title="KMS API 요청 / 응답">
       <div className="space-y-4">
         <CodeBlock
           title="1. CreateKeyCommand — 키 생성"

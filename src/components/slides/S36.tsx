@@ -6,7 +6,7 @@ import { Box } from "@/components/ui/DiagramBox";
 
 export default function S36() {
   return (
-    <SlideLayout title="KMS 장애 대응 — 서비스 가용성 99.999%라도">
+    <SlideLayout section="8. KMS 운영 & 보안" title="KMS 장애 대응 — 서비스 가용성 99.999%라도">
       <div className="space-y-3">
         <div className="text-sm text-gray-300 leading-relaxed">
           AWS KMS SLA는 <span className="text-green-400 font-bold">99.999% (5 nines)</span>.

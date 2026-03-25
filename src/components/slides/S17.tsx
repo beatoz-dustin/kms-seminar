@@ -5,7 +5,7 @@ import CodeBlock from "@/components/ui/CodeBlock";
 
 export default function S17() {
   return (
-    <SlideLayout title="N이란 무엇인가 — secp256k1 곡선의 위수(order)">
+    <SlideLayout section="5. KMS 서명 과정" title="N이란 무엇인가 — secp256k1 곡선의 위수(order)">
       <div className="space-y-3">
         {/* Intro narrative */}
         <div className="text-sm text-gray-300 leading-relaxed">
@@ -73,12 +73,18 @@ N 이상의 값은 mod N으로 순환되어
                 이게 왜 문제인지는 아래에서 설명한다.
               </p>
             </div>
-            <div className="border border-red-500/60 bg-red-950/40 rounded-lg px-4 py-3 text-sm text-red-300 leading-relaxed">
-              <span className="font-bold text-red-200">왜 위험한가 — Transaction Malleability</span>
-              <p className="mt-1 text-xs">
-                누군가 네트워크에서 TX를 가로채서 s를 N-s로 바꿔도 유효한 서명이 된다.
-                서명이 바뀌면 txHash도 바뀌기 때문에, TX 추적이 깨지는 공격이 가능해진다.
-                그래서 Bitcoin(BIP-62), Ethereum, ethers v6 모두 <span className="text-white font-semibold">low-s만 허용</span>하도록 강제한다.
+            <div className="border border-red-500/60 bg-red-950/40 rounded-lg px-4 py-2.5 text-red-300 leading-relaxed">
+              <span className="font-bold text-red-200 text-sm">왜 위험한가 — Transaction Malleability</span>
+              <pre className="mt-1 text-[10px] font-mono text-gray-300 leading-relaxed whitespace-pre-wrap">{`① 해커: 거래소에 "내 지갑으로 1 BTC 출금해줘" 요청
+② 거래소: TX 전송 (txHash = abc123)
+③ 해커: 네트워크에서 가로채 s → N-s 변조 (txHash = def456)
+④ 해커: 1 BTC 정상 수령 (def456으로 도착. from/to/amount 동일)
+⑤ 해커: "abc123 확인했는데 없어요, 출금 안 됐어요"
+⑥ 거래소: abc123 조회 → 없음 → "다시 보내드리겠습니다"
+⑦ 해커: 또 1 BTC 수령 → 이중 출금 (실제 Mt.Gox 사건, 2014)`}</pre>
+              <p className="mt-1 text-[11px] text-gray-400">
+                서명이 바뀌면 txHash도 바뀌지만 TX 내용(from, to, amount)은 동일합니다.
+                그래서 Bitcoin(BIP-62), Ethereum, ethers v6 모두 <span className="text-white font-semibold">low-s만 허용</span>하도록 강제합니다.
               </p>
             </div>
           </div>

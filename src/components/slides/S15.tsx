@@ -5,7 +5,7 @@ import CodeBlock from "@/components/ui/CodeBlock";
 
 export default function S15() {
   return (
-    <SlideLayout title="ECDSA 서명 구조 — r, s, v">
+    <SlideLayout section="5. KMS 서명 과정" title="ECDSA 서명 구조 — r, s, v">
       <div className="space-y-3">
         {/* Intro text */}
         <div className="text-sm text-gray-300 leading-relaxed">

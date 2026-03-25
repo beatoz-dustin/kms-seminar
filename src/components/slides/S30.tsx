@@ -6,7 +6,7 @@ import DiagramBox, { Box, Arrow } from "@/components/ui/DiagramBox";
 
 export default function S30() {
   return (
-    <SlideLayout title="MPC / TSS — Ed25519 체인의 대안">
+    <SlideLayout section="7. 체인별 지원 & 대안" title="MPC / TSS — Ed25519 체인의 대안">
       <div className="space-y-4">
         {/* Comparison diagram */}
         <div className="grid grid-cols-2 gap-3">

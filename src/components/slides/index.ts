@@ -47,45 +47,45 @@ export const slides = [
   // 섹션 2: KMS 아키텍처
   S07,  // KMS 키 계층 구조
   S09,  // AWS KMS 내부 아키텍처 (이미지)
-  S11,  // 우리 코드 아키텍처 (Hexagonal)
   S12,  // KMS API
 
-  // 섹션 3: 용어 정리 (1장)
+  // 3. 핵심 용어
   S13,  // 핵심 용어 정리
 
-  // 섹션 4: 지갑 생성
+  // 4. 지갑 생성
+  S11,  // 서비스 전체 구조 (Hexagonal)
   S22,  // 지갑 생성 플로우
-  S23,  // 지갑 생성 코드 (DER→JWK→주소 여기서 설명)
+  S23,  // 지갑 생성 코드 (DER→JWK→주소)
 
-  // 섹션 5: ECDSA 서명 이론
+  // 5. KMS 서명 과정
   S15,  // r,s,v 구조 + 임시값 m
   S16,  // recid/v 복원
   S17,  // N이란
   S18,  // s 정규화
   S19,  // high-s 버그
-
-  // 섹션 6: DER 파싱
   S33,  // DER 기초 — 비트, 부호, 00 패딩
   S20,  // DER 바이트 따라가기
   S21,  // DER 파싱 코드
-
-  // 섹션 7: 서명 구현
   S24,  // ETH 서명 플로우
   S26,  // 서명 전체 흐름 코드
 
-  // 섹션 8: ETH vs BEATOZ
+  // 6. ETH vs BEATOZ
   S27,  // ETH vs BEATOZ 비교
   S28,  // BEATOZ 서명 코드
   S32,  // 실제 전송 결과 (BEATOZ Scan 스크린샷)
 
-  // 섹션 9: 확장 & 운영
+  // 7. 체인별 지원 & 대안
   S29,  // 체인별 KMS 지원
   S30,  // MPC/TSS
+
+  // 8. KMS 운영 & 보안
   S34,  // KMS 운영 이슈 (레이턴시, 쓰로틀링, 캐싱)
   S35,  // KMS 보안 정책 (IAM, Key Rotation)
   S36,  // KMS 장애 대응
-  S10,  // AWS KMS 비용 (부록)
 
-  // 섹션 10: 마무리
+  // A. 부록
+  S10,  // AWS KMS 비용
+
+  // 마무리
   S31,  // 정리/Q&A
 ];

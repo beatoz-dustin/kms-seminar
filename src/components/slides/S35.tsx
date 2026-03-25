@@ -6,7 +6,7 @@ import { Box } from "@/components/ui/DiagramBox";
 
 export default function S35() {
   return (
-    <SlideLayout title="KMS 보안 정책 — IAM 최소 권한 & Key Rotation">
+    <SlideLayout section="8. KMS 운영 & 보안" title="KMS 보안 정책 — IAM 최소 권한 & Key Rotation">
       <div className="space-y-3">
         <div className="grid grid-cols-2 gap-3">
           {/* IAM Policy — per service */}

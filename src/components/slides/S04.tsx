@@ -6,7 +6,7 @@ import { Box, Arrow } from "@/components/ui/DiagramBox";
 
 export default function S04() {
   return (
-    <SlideLayout title="개인키 · 공개키">
+    <SlideLayout section="0. 블록체인 서명 기초" title="개인키 · 공개키">
       {/* Key pair boxes */}
       <div className="grid grid-cols-2 gap-6 mb-4">
         <Box color="red" className="text-sm">

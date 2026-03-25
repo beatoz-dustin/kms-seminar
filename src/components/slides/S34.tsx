@@ -7,7 +7,7 @@ import { Box } from "@/components/ui/DiagramBox";
 
 export default function S34() {
   return (
-    <SlideLayout title="KMS 운영 이슈 — 레이턴시, 쓰로틀링, 캐싱">
+    <SlideLayout section="8. KMS 운영 & 보안" title="KMS 운영 이슈 — 레이턴시, 쓰로틀링, 캐싱">
       <div className="space-y-3">
         {/* Latency */}
         <Table

@@ -5,7 +5,7 @@ import CodeBlock from "@/components/ui/CodeBlock";
 
 export default function S20() {
   return (
-    <SlideLayout title="DER 인코딩 — 실제 바이트로 따라가기">
+    <SlideLayout section="5. KMS 서명 과정" title="DER 인코딩 — 실제 바이트로 따라가기">
       <div className="space-y-3">
         <div className="text-sm text-gray-300 leading-relaxed">
           KMS가 반환하는 서명은 아래와 같은 바이트 덩어리입니다. 코드는 이것을{" "}

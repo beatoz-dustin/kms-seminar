@@ -6,7 +6,7 @@ import CodeBlock from "@/components/ui/CodeBlock";
 
 export default function S10() {
   return (
-    <SlideLayout title="부록 — AWS KMS 비용 (2026년 기준)">
+    <SlideLayout section="A. 부록" title="부록 — AWS KMS 비용 (2026년 기준)">
       <div className="space-y-3">
         {/* Intro */}
         <div className="text-sm text-gray-300 leading-relaxed">

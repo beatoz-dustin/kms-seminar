@@ -6,7 +6,7 @@ import { Box } from "@/components/ui/DiagramBox";
 
 export default function S28() {
   return (
-    <SlideLayout title="BEATOZ 서명 — 핵심 코드">
+    <SlideLayout section="6. ETH vs BEATOZ" title="BEATOZ 서명 — 핵심 코드">
       <div className="space-y-4">
         <CodeBlock
           title="BEATOZ 트랜잭션 서명 + 전송"

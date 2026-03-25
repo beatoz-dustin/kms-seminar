@@ -7,7 +7,7 @@ import { Box } from "@/components/ui/DiagramBox";
 
 export default function S03() {
   return (
-    <SlideLayout title="해시(Hash)란">
+    <SlideLayout section="0. 블록체인 서명 기초" title="해시(Hash)란">
       <p className="text-gray-300 text-base mb-5">
         <span className="text-white font-semibold">임의 길이 입력</span>을{" "}
         <span className="text-white font-semibold">고정 길이 출력</span>으로

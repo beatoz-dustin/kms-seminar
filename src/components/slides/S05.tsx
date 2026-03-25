@@ -5,7 +5,7 @@ import { Box, Arrow } from "@/components/ui/DiagramBox";
 
 export default function S05() {
   return (
-    <SlideLayout title="서명과 검증 흐름">
+    <SlideLayout section="0. 블록체인 서명 기초" title="서명과 검증 흐름">
       <div className="grid grid-cols-2 gap-8">
         {/* LEFT — Signing */}
         <div>

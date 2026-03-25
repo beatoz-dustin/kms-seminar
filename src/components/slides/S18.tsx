@@ -5,7 +5,7 @@ import CodeBlock from "@/components/ui/CodeBlock";
 
 export default function S18() {
   return (
-    <SlideLayout title="s 정규화(Normalization) — low-s로 통일하기">
+    <SlideLayout section="5. KMS 서명 과정" title="s 정규화(Normalization) — low-s로 통일하기">
       <div className="space-y-3">
         {/* What is normalization */}
         <div className="border border-gray-600 bg-gray-800/60 rounded-lg px-4 py-3 text-sm text-gray-300 leading-relaxed">

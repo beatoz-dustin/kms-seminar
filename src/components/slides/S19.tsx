@@ -7,7 +7,7 @@ import { Box } from "@/components/ui/DiagramBox";
 
 export default function S19() {
   return (
-    <SlideLayout title="high-s 정규화 — 실무 버그 사례">
+    <SlideLayout section="5. KMS 서명 과정" title="high-s 정규화 — 실무 버그 사례">
       <div className="space-y-4">
         {/* Problem statement */}
         <Box color="red" className="text-xs leading-relaxed">

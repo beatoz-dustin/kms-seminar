@@ -6,7 +6,7 @@ import { Box } from "@/components/ui/DiagramBox";
 
 export default function S23() {
   return (
-    <SlideLayout title="지갑 생성 — 핵심 코드">
+    <SlideLayout section="4. 지갑 생성" title="지갑 생성 — 핵심 코드">
       <div className="space-y-4">
         <CodeBlock
           title="KmsKeyGeneratorAdapter.generateKey()"

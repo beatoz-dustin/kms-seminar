@@ -6,7 +6,7 @@ import CodeBlock from "@/components/ui/CodeBlock";
 
 export default function S27() {
   return (
-    <SlideLayout title="Ethereum vs BEATOZ 비교">
+    <SlideLayout section="6. ETH vs BEATOZ" title="Ethereum vs BEATOZ 비교">
       <div className="space-y-3">
         {/* Main comparison table */}
         <Table

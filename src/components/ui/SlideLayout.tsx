@@ -3,6 +3,7 @@
 interface SlideLayoutProps {
   title?: string;
   subtitle?: string;
+  section?: string;
   children: React.ReactNode;
   className?: string;
 }
@@ -10,6 +11,7 @@ interface SlideLayoutProps {
 export default function SlideLayout({
   title,
   subtitle,
+  section,
   children,
   className = "",
 }: SlideLayoutProps) {
@@ -17,6 +19,11 @@ export default function SlideLayout({
     <div
       className={`slide-container w-full h-full flex flex-col px-16 py-12 ${className}`}
     >
+      {section && (
+        <div className="absolute top-4 left-8 text-[11px] font-mono text-cyan-500/70 tracking-wider uppercase z-10">
+          {section}
+        </div>
+      )}
       {title && (
         <div className="mb-8 shrink-0">
           <h1 className="text-4xl font-bold text-white tracking-tight">

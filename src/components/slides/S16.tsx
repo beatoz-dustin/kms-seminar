@@ -6,7 +6,7 @@ import Table from "@/components/ui/Table";
 
 export default function S16() {
   return (
-    <SlideLayout title="recid(v) — 왜 2개의 후보가 나오는가">
+    <SlideLayout section="5. KMS 서명 과정" title="recid(v) — 왜 2개의 후보가 나오는가">
       <div className="space-y-3">
         {/* Intro narrative */}
         <div className="text-sm text-gray-300 leading-relaxed">

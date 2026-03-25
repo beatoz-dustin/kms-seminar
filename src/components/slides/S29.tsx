@@ -6,7 +6,7 @@ import CodeBlock from "@/components/ui/CodeBlock";
 
 export default function S29() {
   return (
-    <SlideLayout title="체인별 KMS 지원 여부">
+    <SlideLayout section="7. 체인별 지원 & 대안" title="체인별 KMS 지원 여부">
       <div className="space-y-3">
         {/* secp256k1 supported */}
         <div className="text-sm text-green-400 font-bold">secp256k1 체인 — AWS KMS 지원 ✅</div>

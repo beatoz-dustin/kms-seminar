@@ -6,33 +6,46 @@ import DiagramBox, { Box } from "@/components/ui/DiagramBox";
 
 export default function S07() {
   return (
-    <SlideLayout title="KMS 내부 키 계층 구조">
+    <SlideLayout section="2. KMS 아키텍처" title="KMS 내부 키 계층 구조">
+      {/* CMK explanation */}
+      <Box color="gray" className="text-xs leading-relaxed mb-3">
+        <span className="font-bold text-white">CMK(Customer Managed Key)</span>는 KMS에서 관리하는 키 단위입니다.
+        지갑 1개당 CMK 1개를 생성하며, 이 안에 <span className="text-cyan-400 font-semibold">개인키</span>(HSM 안에만 존재)와{" "}
+        <span className="text-green-400 font-semibold">공개키</span>(GetPublicKey로 조회 가능), 그리고 메타데이터(ARN, Alias, 상태 등)와
+        접근 정책이 포함되어 있습니다. 우리 코드는 CMK의 ARN을 통해 서명을 요청합니다.
+      </Box>
+
       {/* CMK Structure */}
       <CodeBlock
         lang="text"
-        title="CMK (Customer Managed Key) — 지갑 1개당 1개 생성"
+        title="CMK 구조 — 지갑 1개당 1개 생성"
         code={`CMK (Customer Managed Key)
-├── KeyId:    "e060e909-09a8-4857-9e17-62fbc1f8ef9a"
-├── ARN:      "arn:aws:kms:ap-northeast-2:061051252914:key/e060e909-..."
-├── KeySpec:  ECC_SECG_P256K1   ← secp256k1 곡선 (이더리움 호환)
-├── KeyUsage: SIGN_VERIFY       ← 서명/검증 전용
-└── Alias:    "alias/custody/my-wallet-label"`}
+│
+├─ [실제 키]
+│   ├── 개인키      ← HSM 안에만 존재 (절대 외부 반출 불가)
+│   └── 공개키      ← GetPublicKey API로 조회 가능
+│
+└─ [메타데이터]
+    ├── KeyId:    "e060e909-...-62fbc1f8ef9a"
+    ├── ARN:      "arn:aws:kms:ap-northeast-2:...:key/e060e909-..."
+    ├── KeySpec:  ECC_SECG_P256K1   ← secp256k1 곡선
+    ├── KeyUsage: SIGN_VERIFY       ← 서명/검증 전용
+    └── Alias:    "alias/custody/my-wallet-label"`}
       />
 
       {/* KeyId vs ARN */}
       <div className="grid grid-cols-2 gap-4 mt-4">
         <Box color="gray" className="text-xs leading-relaxed">
-          <div className="font-bold text-white mb-1">KeyId</div>
-          KMS 내부용 짧은 UUID. 리전/계정 정보 없음.
+          <div className="font-bold text-white mb-1">KeyId — 사원번호</div>
+          KMS 내부에서만 통하는 짧은 UUID. 리전/계정 정보가 없어서 KMS 밖에서는 이것만으로 키를 특정할 수 없습니다.
           <div className="font-mono text-gray-500 mt-1 text-[11px]">
             e060e909-09a8-4857-9e17-62fbc1f8ef9a
           </div>
         </Box>
         <Box color="cyan" className="text-xs leading-relaxed">
-          <div className="font-bold text-white mb-1">ARN (우리 코드가 사용)</div>
-          AWS 전역 고유 주소. DB의{" "}
-          <span className="font-mono">encrypted_key_reference</span> 컬럼에 저장.
-          서명 시 이 값을 KMS에 전달.
+          <div className="font-bold text-white mb-1">ARN — 풀 주소 (우리 코드가 사용)</div>
+          AWS 전체에서 &quot;어떤 리전, 어떤 계정, 어떤 키&quot;인지 식별하는 포인터.
+          DB의 <span className="font-mono">encrypted_key_reference</span> 컬럼에 저장하고, 서명 시 이 값을 KMS에 전달합니다.
         </Box>
       </div>
 

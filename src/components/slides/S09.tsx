@@ -4,7 +4,7 @@ import SlideLayout from "@/components/ui/SlideLayout";
 
 export default function S09() {
   return (
-    <SlideLayout title="AWS KMS 내부 아키텍처">
+    <SlideLayout section="2. KMS 아키텍처" title="AWS KMS 내부 아키텍처">
       <div className="space-y-3">
         {/* Intro */}
         <div className="text-sm text-gray-300 leading-relaxed">

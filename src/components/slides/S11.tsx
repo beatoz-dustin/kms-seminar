@@ -5,7 +5,7 @@ import { Box, Arrow } from "@/components/ui/DiagramBox";
 
 export default function S11() {
   return (
-    <SlideLayout
+    <SlideLayout section="4. 지갑 생성"
       title="서비스 전체 흐름"
       subtitle="Hexagonal Architecture (Ports & Adapters)"
     >
@@ -124,18 +124,16 @@ export default function S11() {
       {/* State transitions */}
       <div className="mt-3 flex gap-4">
         <Box color="gray" className="flex-1 text-[11px]">
+          <span className="font-bold text-white">Wallet:</span>{" "}
+          생성 즉시 <span className="text-green-300">ACTIVE</span>{" "}
+          <span className="text-gray-500">(현재 상태 전이 없이 ACTIVE로만 사용)</span>
+        </Box>
+        <Box color="gray" className="flex-1 text-[11px]">
           <span className="font-bold text-white">SigningRequest:</span>{" "}
           <span className="text-amber-300">PENDING</span> →{" "}
           <span className="text-cyan-300">SIGNING</span> →{" "}
           <span className="text-green-300">SIGNED</span> |{" "}
           <span className="text-red-300">FAILED</span>
-        </Box>
-        <Box color="gray" className="flex-1 text-[11px]">
-          <span className="font-bold text-white">Wallet:</span>{" "}
-          <span className="text-amber-300">PENDING</span> →{" "}
-          <span className="text-green-300">ACTIVE</span> →{" "}
-          <span className="text-amber-300">SUSPENDED</span> |{" "}
-          <span className="text-red-300">REVOKED</span>
         </Box>
       </div>
     </SlideLayout>

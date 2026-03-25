@@ -5,7 +5,7 @@ import CodeBlock from "@/components/ui/CodeBlock";
 
 export default function S33() {
   return (
-    <SlideLayout title="DER 기초 — 왜 0x00 패딩이 붙는가">
+    <SlideLayout section="5. KMS 서명 과정" title="DER 기초 — 왜 0x00 패딩이 붙는가">
       <div className="space-y-3">
         <div className="grid grid-cols-2 gap-3">
           {/* Left: bit basics */}

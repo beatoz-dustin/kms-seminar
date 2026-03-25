@@ -4,7 +4,7 @@ import SlideLayout from "@/components/ui/SlideLayout";
 
 export default function S32() {
   return (
-    <SlideLayout title="실제 전송 결과 — KMS 지갑으로 BEATOZ 전송 성공">
+    <SlideLayout section="6. ETH vs BEATOZ" title="실제 전송 결과 — KMS 지갑으로 BEATOZ 전송 성공">
       <div className="space-y-3">
         {/* Intro */}
         <div className="text-sm text-gray-300 leading-relaxed">

@@ -5,7 +5,7 @@ import CodeBlock from "@/components/ui/CodeBlock";
 
 export default function S13() {
   return (
-    <SlideLayout title="핵심 용어 정리">
+    <SlideLayout section="3. 핵심 용어" title="핵심 용어 정리">
       <div className="space-y-3">
         {/* secp256k1 vs Ed25519 */}
         <div className="grid grid-cols-2 gap-3">

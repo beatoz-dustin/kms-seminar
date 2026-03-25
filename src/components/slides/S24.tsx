@@ -5,7 +5,7 @@ import DiagramBox, { Box } from "@/components/ui/DiagramBox";
 
 export default function S24() {
   return (
-    <SlideLayout title="ETH 서명 플로우 — Custody 내부 처리">
+    <SlideLayout section="5. KMS 서명 과정" title="ETH 서명 플로우 — Custody 내부 처리">
       <div className="space-y-4">
         <DiagramBox className="text-[11px] leading-relaxed whitespace-pre">
 {`Client: POST /api/v1/signing-requests
