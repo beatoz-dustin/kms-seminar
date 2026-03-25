@@ -88,19 +88,19 @@ G            = secp256k1 기준점 (고정값)
           <div className="border border-cyan-500/40 bg-cyan-950/30 rounded-lg px-3 py-2.5">
             <div className="text-cyan-400 font-bold text-xs mb-1">r — 임시값 m으로만 생성</div>
             <p className="text-gray-300 text-xs leading-relaxed">
-              개인키 안 씀. 같은 TX를 두 번 서명해도 m이 매번 달라지니까 r도 매번 다름. 둘 다 유효한 서명.
+              개인키를 사용하지 않습니다. 같은 TX를 두 번 서명해도 m이 매번 달라지므로 r도 매번 다릅니다. 둘 다 유효한 서명입니다.
             </p>
           </div>
           <div className="border border-green-500/40 bg-green-950/30 rounded-lg px-3 py-2.5">
-            <div className="text-green-400 font-bold text-xs mb-1">s — messageHash + 개인키 + m 전부 섞임</div>
+            <div className="text-green-400 font-bold text-xs mb-1">s — messageHash + 개인키 + m 전부 혼합</div>
             <p className="text-gray-300 text-xs leading-relaxed">
-              개인키 없이는 만들 수 없지만, s에서 개인키를 역산하는 건 수학적으로 불가능.
+              개인키 없이는 만들 수 없지만, s에서 개인키를 역산하는 것은 수학적으로 불가능합니다.
             </p>
           </div>
           <div className="border border-amber-500/40 bg-amber-950/30 rounded-lg px-3 py-2.5">
             <div className="text-amber-400 font-bold text-xs mb-1">v — y좌표 선택 인덱스</div>
             <p className="text-gray-300 text-xs leading-relaxed">
-              r(x좌표)에 대응하는 y가 2개. v는 둘 중 어느 쪽인지 가리키는 값. KMS는 v를 안 줘서 우리가 brute-force.
+              r(x좌표)에 대응하는 y가 2개 존재합니다. v는 둘 중 어느 쪽인지 가리키는 값이며, KMS는 v를 반환하지 않으므로 brute-force로 찾습니다.
             </p>
           </div>
         </div>

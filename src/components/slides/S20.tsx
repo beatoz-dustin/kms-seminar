@@ -8,9 +8,9 @@ export default function S20() {
     <SlideLayout title="DER 인코딩 — 실제 바이트로 따라가기">
       <div className="space-y-3">
         <div className="text-sm text-gray-300 leading-relaxed">
-          KMS가 주는 서명은 이런 바이트 덩어리야. 코드는 이걸{" "}
-          <span className="text-cyan-400 font-bold">왼쪽에서 오른쪽으로</span> 하나씩 읽어나가.{" "}
-          <span className="text-amber-400 font-bold">offset</span>이 지금 어디를 읽고 있는지 가리키는 커서야.
+          KMS가 반환하는 서명은 아래와 같은 바이트 덩어리입니다. 코드는 이것을{" "}
+          <span className="text-cyan-400 font-bold">왼쪽에서 오른쪽으로</span> 하나씩 읽어나갑니다.{" "}
+          <span className="text-amber-400 font-bold">offset</span>은 현재 읽고 있는 위치를 가리키는 커서입니다.
         </div>
 
         {/* Byte map */}
@@ -31,7 +31,7 @@ export default function S20() {
        ↑
        offset=0 → 0x30 맞음 → 통과
        offset → 1`}</pre>
-              <p className="mt-1 text-gray-400">&quot;구조체가 시작된다&quot;는 표시. 아니면 KMS 응답이 깨진 거.</p>
+              <p className="mt-1 text-gray-400">&quot;구조체가 시작된다&quot;는 표시. 아니면 KMS 응답이 깨진 것입니다.</p>
             </div>
 
             <div className="border border-cyan-500/40 bg-cyan-950/30 rounded-lg px-3 py-2.5 text-xs text-gray-300 leading-relaxed">
@@ -43,7 +43,7 @@ export default function S20() {
               <p className="mt-1 text-gray-400">
                 0x45 &lt; 0x80 → 짧은 형식. &quot;뒤에 69바이트가 온다.&quot;<br />
                 만약 0x81이면? → 긴 형식 → 뒤 1바이트가 실제 길이.<br />
-                <span className="text-amber-400">ECDSA 서명은 70~72바이트라 거의 항상 짧은 형식.</span>
+                <span className="text-amber-400">ECDSA 서명은 70~72바이트라 거의 항상 짧은 형식입니다.</span>
               </p>
             </div>
           </div>
@@ -73,12 +73,12 @@ offset → 36`}</pre>
             </div>
 
             <div className="border border-amber-500/40 bg-amber-950/30 rounded-lg px-3 py-2.5 text-xs text-gray-300 leading-relaxed">
-              <span className="text-amber-400 font-bold">⑤ 0x00 패딩 — 왜 붙나?</span>
+              <span className="text-amber-400 font-bold">⑤ 0x00 패딩 — 왜 붙는가?</span>
               <pre className="mt-1 font-mono text-[11px] text-gray-400 leading-relaxed">{`s 첫 바이트 = 0xd4 = 1101 0100
                       ↑
             최상위 비트 1 → DER이 음수로 오해
             → 앞에 00 붙여서 양수 명시`}</pre>
-              <p className="mt-1 text-gray-400">파싱할 때 이 00을 떼야 정확히 32바이트.</p>
+              <p className="mt-1 text-gray-400">파싱할 때 이 00을 제거해야 정확히 32바이트가 됩니다.</p>
             </div>
           </div>
         </div>

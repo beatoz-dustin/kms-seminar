@@ -93,7 +93,7 @@ offset=38~70:   s 값 33바이트 추출`}
               <div className="mt-1 text-gray-300 space-y-1">
                 <p>DER = <span className="text-cyan-400">[태그][길이][값]</span> 구조가 중첩된 것</p>
                 <p>offset 커서로 <span className="text-cyan-400">왼쪽 → 오른쪽</span> 순서대로 읽어나감</p>
-                <p>0x00 패딩은 DER 규칙상 붙은 거라서 <span className="text-amber-400">제거해야 정확히 32바이트</span></p>
+                <p>0x00 패딩은 DER 규칙상 붙은 것이므로 <span className="text-amber-400">제거해야 정확히 32바이트</span>가 됩니다</p>
               </div>
             </div>
           </div>

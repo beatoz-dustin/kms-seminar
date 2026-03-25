@@ -23,7 +23,7 @@ export default function S33() {
 1000 0001 = -127 (최상위 비트 1 → 음수)`}</pre>
               <p className="mt-1 text-gray-400">
                 컴퓨터가 음수를 표현하는 방식: 최상위 비트가 1이면 음수, 0이면 양수.
-                DER도 이 약속을 따른다.
+                DER도 이 약속을 따릅니다.
               </p>
             </div>
 
@@ -38,7 +38,7 @@ export default function S33() {
 0x01 = 0000 0001  ← 비트 0`}</pre>
               <p className="mt-1 text-gray-400">
                 16진수 첫 자리가 <span className="text-green-400">0~7이면 양수</span>,{" "}
-                <span className="text-red-400">8~F이면 음수</span>로 해석.
+                <span className="text-red-400">8~F이면 음수</span>로 해석됩니다.
               </p>
             </div>
           </div>
@@ -51,11 +51,11 @@ export default function S33() {
      ↑
      첫 바이트 0x81
      최상위 비트 1 → DER이 음수로 해석
-     → 틀린 값이 됨!`}</pre>
+     → 잘못된 값이 됩니다`}</pre>
             </div>
 
             <div className="border border-green-500/40 bg-green-950/30 rounded-lg px-3 py-2.5 text-xs text-gray-300 leading-relaxed">
-              <span className="text-green-400 font-bold">해결: 앞에 0x00을 붙인다</span>
+              <span className="text-green-400 font-bold">해결: 앞에 0x00을 붙입니다</span>
               <pre className="mt-1 font-mono text-[11px] text-gray-400">{`패딩 전:
   81 b2 c3 d4 ...     (32바이트)
   ↑ 첫 바이트 0x81 → 음수 오해 ❌
@@ -64,8 +64,8 @@ export default function S33() {
   00 81 b2 c3 d4 ...  (33바이트)
   ↑ 첫 바이트 0x00 → 양수 인식 ✅`}</pre>
               <p className="mt-1 text-gray-400">
-                DER은 <span className="text-white">첫 번째 바이트의 최상위 비트만</span> 본다.
-                00을 앞에 붙이면 첫 바이트가 0x00이 되니까 양수로 인식.
+                DER은 <span className="text-white">첫 번째 바이트의 최상위 비트만</span> 확인합니다.
+                00을 앞에 붙이면 첫 바이트가 0x00이 되어 양수로 인식됩니다.
               </p>
             </div>
 
@@ -83,8 +83,8 @@ strip([00 81 b2 c3 ...])
               lang="text"
               code={`최상위 비트 = 부호 비트 (0: 양수, 1: 음수)
 0x80 이상 = 최상위 비트 1 = DER이 음수로 해석
-→ 00 패딩으로 "나 양수야" 명시
-→ 우리 코드에서 strip으로 제거`}
+→ 00 패딩으로 양수임을 명시
+→ 파싱 시 strip으로 제거`}
             />
           </div>
         </div>
