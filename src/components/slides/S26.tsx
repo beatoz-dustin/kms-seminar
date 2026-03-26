@@ -6,7 +6,7 @@ import { Box } from "@/components/ui/DiagramBox";
 
 export default function S26() {
   return (
-    <SlideLayout section="5. KMS 서명 과정" title="KMS 서명 → 체인 제출 — 전체 흐름 코드">
+    <SlideLayout section="5. KMS 서명 과정" title="KMS 서명 → r, s, v 조립 코드">
       <div className="space-y-3">
         <CodeBlock
           title="signWithKms() — 서명 요청부터 최종 조립까지"

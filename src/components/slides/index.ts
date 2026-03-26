@@ -34,6 +34,7 @@ import S33 from "./S33";
 import S34 from "./S34";
 import S35 from "./S35";
 import S36 from "./S36";
+import S37 from "./S37";
 
 export const slides = [
   // 섹션 1: 인트로 + 기초
@@ -59,6 +60,7 @@ export const slides = [
 
   // 5. KMS 서명 과정
   S15,  // r,s,v 구조 + 임시값 m
+  S37,  // 왜 r,s,v 전부 필요한가 (공개키 복원)
   S16,  // recid/v 복원
   S17,  // N이란
   S18,  // s 정규화
@@ -67,7 +69,7 @@ export const slides = [
   S20,  // DER 바이트 따라가기
   S21,  // DER 파싱 코드
   S24,  // ETH 서명 플로우
-  S26,  // 서명 전체 흐름 코드
+  S26,  // KMS 서명 → r,s,v 조립 코드
 
   // 6. ETH vs BEATOZ
   S27,  // ETH vs BEATOZ 비교
