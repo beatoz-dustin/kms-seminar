@@ -13,8 +13,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "KMS 기반 지갑 관리 — Beatoz Custody Seminar",
-  description: "서명 위임 아키텍처 & 블록체인 기초 · Internal Seminar",
+  title:
+    "KMS 기반 지갑 관리 — Beatoz Custody | 서명 위임 아키텍처 & 블록체인 기초",
+  description:
+    "서명 위임 아키텍처 & 블록체인 기초 · Internal | 서명 위임 아키텍처 & 블록체인 기초",
 };
 
 export default function RootLayout({
